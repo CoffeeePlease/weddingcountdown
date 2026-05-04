@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lock The F*ck In</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 50%, #4a1942 100%);
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+  }
+  .pretitle {
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #f0a8d0;
+    margin-bottom: 20px;
+    opacity: 0.85;
+  }
+  h1 {
+    font-size: clamp(48px, 9vw, 96px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 0.95;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff 0%, #f0a8d0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+  }
+  .subtitle {
+    font-size: 18px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 50px;
+    font-style: italic;
+  }
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 50px;
+  }
+  .time-box {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 24px 12px;
+    transition: transform 0.3s;
+  }
+  .time-box:hover { transform: translateY(-4px); }
+  .time-number {
+    font-size: clamp(36px, 7vw, 64px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+  }
+  .time-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #f0a8d0;
+    margin-top: 8px;
+  }
+  .form-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: left;
+  }
+  .form-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .form-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #f0a8d0;
+    margin-bottom: 6px;
+  }
+  .field input, .field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 15px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+  .field input:focus, .field textarea:focus {
+    outline: none;
+    border-color: #f0a8d0;
+  }
+  .field textarea { resize: vertical; min-height: 90px; }
+  .char-count {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    text-align: right;
+    margin-top: 4px;
+  }
+  button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #f0a8d0 0%, #d168a8 100%);
+    border: none;
+    border-radius: 8px;
+    color: #1a0b2e;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+    margin-top: 8px;
+  }
+  button:hover:not(:disabled) { transform: translateY(-2px); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .status {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+    display: none;
+  }
+  .status.show { display: block; }
+  .status.success {
+    background: rgba(120, 200, 140, 0.15);
+    border: 1px solid rgba(120, 200, 140, 0.4);
+    color: #b8e6c4;
+  }
+  .status.error {
+    background: rgba(220, 100, 100, 0.15);
+    border: 1px solid rgba(220, 100, 100, 0.4);
+    color: #f5c2c2;
+  }
+  @media (max-width: 600px) {
+    .countdown { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="pretitle">★ Mission Briefing ★</div>
+  <h1>Lock The F*ck In</h1>
+  <div class="subtitle">The countdown to your big day — you've got this, queen</div>
+
+  <div class="countdown">
+    <div class="time-box">
+      <div class="time-number" id="days">--</div>
+      <div class="time-label">Days</div>
+    </div>
+    <div class="time-box">
+      <div class="time-number" id="hours">--</div>
+      <div class="time-label">Hours</div>
+    </div>
+    <div class="time-box">
+      <div class="time-number" id="minutes">--</div>
+      <div class="time-label">Minutes</div>
+    </div>
+    <div class="time-box">
+      <div class="time-number" id="seconds">--</div>
+      <div class="time-label">Seconds</div>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div class="form-title">💌 Send Her Some Hype</div>
+    <div class="form-desc">Drop a note and it'll text straight to her phone</div>
+
+    <div class="field">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" maxlength="40" placeholder="Who's hyping her up?">
+    </div>
+
+    <div class="field">
+      <label for="message">Your Message</label>
+      <textarea id="message" maxlength="280" placeholder="Tell her how proud you are, share an inside joke, hype her up..."></textarea>
+      <div class="char-count"><span id="count">0</span> / 280</div>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="The password you got from the group">
+    </div>
+
+    <button id="send-btn" onclick="sendHype()">Send The Hype 💪</button>
+
+    <div class="status" id="status"></div>
+  </div>
+</div>
+
+<script>
+  // ====== EDIT THIS ONE LINE TO CHANGE THE WEDDING DATE/TIME ======
+  const wedding = new Date('2026-05-22T16:00:00').getTime();
+  // ================================================================
+
+  function tick() {
+    const now = Date.now();
+    const diff = wedding - now;
+    if (diff <= 0) {
+      document.getElementById('days').textContent = '00';
+      document.getElementById('hours').textContent = '00';
+      document.getElementById('minutes').textContent = '00';
+      document.getElementById('seconds').textContent = '00';
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('days').textContent = String(d).padStart(2,'0');
+    document.getElementById('hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('minutes').textContent = String(m).padStart(2,'0');
+    document.getElementById('seconds').textContent = String(s).padStart(2,'0');
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  document.getElementById('message').addEventListener('input', (e) => {
+    document.getElementById('count').textContent = e.target.value.length;
+  });
+
+  async function sendHype() {
+    const name = document.getElementById('name').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const btn = document.getElementById('send-btn');
+    const status = document.getElementById('status');
+
+    status.className = 'status';
+
+    if (!name || !message || !password) {
+      status.textContent = 'Please fill in all three fields.';
+      status.className = 'status show error';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    try {
+      const res = await fetch('/.netlify/functions/send-hype', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, message, password })
+      });
+      const data = await res.json();
+
+      if (res.ok) {
+        status.textContent = '✨ Sent! Your hype is on its way to her.';
+        status.className = 'status show success';
+        document.getElementById('name').value = '';
+        document.getElementById('message').value = '';
+        document.getElementById('password').value = '';
+        document.getElementById('count').textContent = '0';
+      } else {
+        status.textContent = data.error || 'Something went wrong. Try again?';
+        status.className = 'status show error';
+      }
+    } catch (err) {
+      status.textContent = 'Network error. Check your connection and try again.';
+      status.className = 'status show error';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send The Hype 💪';
+    }
+  }
+</script>
+</body>
+</html>
